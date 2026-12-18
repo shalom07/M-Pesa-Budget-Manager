@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1724" />
+  <title>M-Pesa Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div><strong>M-PESA</strong><span>MANAGER</span></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="transactions"><span>⇄</span> Transactions</button>
+        <button class="nav-item" data-page="budgets"><span>◫</span> Budgets</button>
+        <button class="nav-item" data-page="savings"><span>◎</span> Savings goals</button>
+        <button class="nav-item" data-page="analytics"><span>⌁</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-icon">⌑</div><strong>Your money. Your data.</strong><p>This starter stores entries in this browser only.</p></div>
+        <button class="nav-item" id="settingsBtn"><span>⚙</span> Settings</button>
+      </div>
+      <div class="sidebar-foot">M-Pesa Manager <span>v0.1</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions">
+          <div class="today" id="todayLabel"></div>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+          <div class="avatar">Shalom Jeremiah</div>
+        </div>
+      </header>
+
+      <section class="page active" id="overviewPage">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR FINANCIAL CONTROL CENTRE</p><h1>Good to see you<span class="accent">.</span></h1><p class="subheading">Here's what's happening with your money.</p></div>
+          <button class="primary-btn" id="addTransactionBtn"><span>＋</span> Add transaction</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card balance-card"><div class="stat-top"><span>Total balance</span><span class="stat-icon">◉</span></div><div class="stat-value" id="balanceValue">KSh 0.00</div><div class="stat-foot"><span class="live-dot"></span> Based on recorded transactions</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total income</span><span class="stat-icon green">↙</span></div><div class="stat-value" id="incomeValue">KSh 0.00</div><div class="stat-foot muted">Money received</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon red">↗</span></div><div class="stat-value" id="expenseValue">KSh 0.00</div><div class="stat-foot muted">Money spent</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Net cash flow</span><span class="stat-icon purple">⌁</span></div><div class="stat-value" id="flowValue">KSh 0.00</div><div class="stat-foot muted">Income minus expenses</div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Cash flow</h2><p>Income and expenses over the last 6 months</p></div><span class="pill">6 months</span></div>
+            <div class="chart-legend"><span><i class="legend-dot income-dot"></i> Income</span><span><i class="legend-dot expense-dot"></i> Expenses</span></div>
+            <div class="bar-chart" id="cashFlowChart"><div class="empty-chart">Add transactions to see your cash flow.</div></div>
+          </article>
+          <article class="panel budget-panel">
+            <div class="panel-heading"><div><h2>Monthly budget</h2><p>Your spending limit</p></div><button class="text-btn" data-goto="budgets">Manage</button></div>
+            <div class="budget-total"><strong id="budgetSpent">KSh 0</strong><span id="budgetLimit">of KSh 0</span></div>
+            <div class="progress-track"><div class="progress-fill" id="budgetProgress"></div></div>
+            <div class="budget-note" id="budgetNote">Set a monthly budget to start tracking.</div>
+            <div class="mini-divider"></div>
+            <div class="budget-categories" id="budgetCategories"><span class="muted">No spending recorded yet.</span></div>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest money movements</p></div><button class="text-btn" data-goto="transactions">View all <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty-row">No transactions yet. Add your first one.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="transactionsPage">
+        <div class="page-heading"><div><p class="eyebrow">MONEY IN, MONEY OUT</p><h1>Transactions<span class="accent">.</span></h1><p class="subheading">Keep every shilling accounted for.</p></div><button class="primary-btn" id="addTransactionBtn2">＋ Add transaction</button></div>
+        <article class="panel">
+          <div class="toolbar"><input id="searchInput" class="search-input" placeholder="Search transactions..." /><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><select id="categoryFilter"><option value="all">All categories</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>TYPE</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"><tr><td colspan="6" class="empty-row">No transactions yet.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="budgetsPage">
+        <div class="page-heading"><div><p class="eyebrow">SPEND WITH INTENTION</p><h1>Budgets<span class="accent">.</span></h1><p class="subheading">Give your money a plan before it leaves.</p></div><button class="primary-btn" id="setBudgetBtn">＋ Set monthly budget</button></div>
+        <div class="stat-grid two"><article class="stat-card"><div class="stat-top"><span>Monthly limit</span><span class="stat-icon">◫</span></div><div class="stat-value" id="budgetPageLimit">KSh 0</div><div class="stat-foot muted">Your planned spending ceiling</div></article><article class="stat-card"><div class="stat-top"><span>Spent this month</span><span class="stat-icon red">↗</span></div><div class="stat-value" id="budgetPageSpent">KSh 0</div><div class="stat-foot muted">Recorded expenses this month</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Budget health</h2><p>Track your spending against your monthly limit</p></div></div><div id="budgetHealth" class="budget-health"><p class="muted">Set a budget to see your progress.</p></div></article>
+      </section>
+
+      <section class="page" id="savingsPage">
+        <div class="page-heading"><div><p class="eyebrow">MAKE PROGRESS VISIBLE</p><h1>Savings goals<span class="accent">.</span></h1><p class="subheading">Small consistent steps add up.</p></div><button class="primary-btn" id="addGoalBtn">＋ Create savings goal</button></div>
+        <div class="goal-grid" id="goalGrid"><div class="panel empty-goals">No savings goals yet. Create one and give it a name.</div></div>
+      </section>
+
+      <section class="page" id="analyticsPage">
+        <div class="page-heading"><div><p class="eyebrow">UNDERSTAND YOUR HABITS</p><h1>Analytics<span class="accent">.</span></h1><p class="subheading">A clearer view of your financial patterns.</p></div></div>
+        <div class="stat-grid two"><article class="stat-card"><div class="stat-top"><span>Average expense</span><span class="stat-icon red">↗</span></div><div class="stat-value" id="averageExpense">KSh 0</div><div class="stat-foot muted">Per recorded expense</div></article><article class="stat-card"><div class="stat-top"><span>Largest expense</span><span class="stat-icon purple">⌁</span></div><div class="stat-value" id="largestExpense">KSh 0</div><div class="stat-foot muted" id="largestExpenseName">No expenses recorded</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Spending by category</h2><p>Where your expenses are going</p></div></div><div id="categoryAnalytics" class="category-analytics"><p class="muted">Add expenses to see your category breakdown.</p></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="transactionModal">
+    <form class="modal" id="transactionForm">
+      <div class="modal-head"><div><p class="eyebrow">RECORD MONEY MOVEMENT</p><h2 id="transactionModalTitle">Add transaction</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <input type="hidden" id="editId" />
+      <label>Transaction name<input id="txName" required maxlength="60" placeholder="e.g. Groceries, Salary, Fare" /></label>
+      <div class="form-row"><label>Type<select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount (KSh)<input id="txAmount" type="number" min="1" step="0.01" required placeholder="0.00" /></label></div>
+      <div class="form-row"><label>Category<select id="txCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Rent</option><option>Entertainment</option><option>Salary</option><option>Business</option><option>Transfer</option><option>Other</option></select></label><label>Date<input id="txDate" type="date" required /></label></div>
+      <label>Note <span class="optional">(optional)</span><input id="txNote" maxlength="120" placeholder="Add a short note" /></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn" type="submit">Save transaction</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="budgetModal">
+    <form class="modal compact-modal" id="budgetForm"><div class="modal-head"><div><p class="eyebrow">PLAN YOUR SPENDING</p><h2>Monthly budget</h2></div><button type="button" class="close-btn" data-close>×</button></div><label>Monthly spending limit (KSh)<input id="budgetAmount" type="number" min="1" step="1" required placeholder="e.g. 15000" /></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save budget</button></div></form>
+  </div>
+
+  <div class="modal-backdrop" id="goalModal">
+    <form class="modal compact-modal" id="goalForm"><div class="modal-head"><div><p class="eyebrow">SAVE TOWARDS SOMETHING</p><h2>Create savings goal</h2></div><button type="button" class="close-btn" data-close>×</button></div><label>Goal name<input id="goalName" required maxlength="50" placeholder="e.g. Emergency fund" /></label><label>Target amount (KSh)<input id="goalTarget" type="number" min="1" required placeholder="e.g. 50000" /></label><label>Amount already saved (KSh)<input id="goalSaved" type="number" min="0" value="0" /></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Create goal</button></div></form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
